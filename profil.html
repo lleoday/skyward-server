@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Profil Anggota | Skyward Server</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="logo">Skyward<span>Server</span></div>
+  <nav><a href="index.html">Beranda</a><a class="active" href="profil.html">Profil Anggota</a></nav>
+</header>
+<main>
+  <h2>Profil Anggota Kelompok</h2>
+  <p class="sub">Kelompok Skyward Server &middot; Kelas IF-12-02 &middot; Dosen: Cahyo Prihantoro, S.Kom., M.Eng.</p>
+  <div class="grid" id="members"></div>
+  <div class="info">Program Studi Teknik Informatika, Fakultas Informatika, Universitas Telkom Purwokerto.</div>
+</main>
+<footer>Skyward Server &middot; 2026</footer>
+<script>
+// EDIT DI SINI: lengkapi/ubah data anggota. Foto opsional (taruh file di folder img/ lalu isi "foto").
+const members = [
+  { nama: "Fidela Marshallwa", nim: "103112400105", peran: "Anggota", deskripsi: "Mengerjakan soal No. 3 dan 4.", foto: "" },
+  { nama: "Abelvio Santoso", nim: "ISI-NIM", peran: "Anggota", deskripsi: "Mengerjakan soal No. 3 dan 4.", foto: "" },
+  { nama: "Nurul Muta'Alya", nim: "103112400122", peran: "Anggota", deskripsi: "Mengerjakan soal No. 5.", foto: "" }
+];
+const root = document.getElementById("members");
+members.forEach(m => {
+  const initial = m.nama.trim().charAt(0).toUpperCase();
+  const avatar = m.foto ? `<img src="${m.foto}" alt="Foto ${m.nama}">` : initial;
+  const el = document.createElement("div");
+  el.className = "card";
+  el.innerHTML = `<div class="avatar">${avatar}</div><h3></h3><div class="nim"></div><span class="role"></span><p></p>`;
+  el.querySelector("h3").textContent = m.nama;
+  el.querySelector(".nim").textContent = "NIM " + m.nim;
+  el.querySelector(".role").textContent = m.peran;
+  el.querySelector("p").textContent = m.deskripsi;
+  root.appendChild(el);
+});
+</script>
+</body>
+</html>
